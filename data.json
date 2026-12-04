@@ -1,38 +1,6 @@
 {
   "stars_total": 158,
   "npm_downloads": 20082,
-  "contributions": 2806,
-  "repo_count": 18,
-  "repos": [
-    {
-      "name": "dsh-plugin-gating-hub",
-      "stars": 138,
-      "language": "JavaScript"
-    },
-    {
-      "name": "dsh-github-login",
-      "stars": 8,
-      "language": "JavaScript"
-    },
-    {
-      "name": "dsh-breadboard",
-      "stars": 4,
-      "language": "TypeScript"
-    },
-    {
-      "name": "smart-seat-selection-nav",
-      "stars": 2,
-      "language": "Python"
-    },
-    {
-      "name": "wet-glue",
-      "stars": 2,
-      "language": "Java"
-    },
-    {
-      "name": "xiangmu1",
-      "stars": 2,
-      "language": "JavaScript"
-    }
-  ]
+  "contributions": 2095,
+  "repo_count": 19
 }
