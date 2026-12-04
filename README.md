@@ -36,22 +36,15 @@ Hey 👋 我是 **Noob-stupid**，一个把 DSH 插件写成了日常的开发�
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub stats" src="assets/stats-light.svg" width="430">
-</picture>
-&nbsp;&nbsp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/langs-dark.svg">
-  <img alt="Most used languages" src="assets/langs-light.svg" width="430">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cards-dark.svg">
+  <img alt="GitHub stats and languages" src="assets/cards-light.svg" width="880">
 </picture>
 </p>
 
 #### Top Repositories
 
 <p align="center">
-<a href="https://github.com/Noob-stupid/dsh-plugin-gating-hub"><img alt="dsh-plugin-gating-hub" src="assets/pin-dsh-plugin-gating-hub.svg" width="430"></a>
-&nbsp;&nbsp;
-<a href="https://github.com/Noob-stupid/dsh-breadboard"><img alt="dsh-breadboard" src="assets/pin-dsh-breadboard.svg" width="430"></a>
+<img alt="Top repositories" src="assets/pins.svg" width="880">
 </p>
 
 <br />

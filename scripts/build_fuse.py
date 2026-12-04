@@ -66,12 +66,8 @@ def stats_card(theme, d):
         body += f'<text class="t" x="50" y="{y}" font-size="13.5" fill="{c["sub"]}">{label}</text>'
         body += f'<text class="t" x="404" y="{y}" font-size="13.5" font-weight="700" fill="{c["fg"]}" text-anchor="end">{val}</text>'
         y += 25
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="430" height="190" viewBox="0 0 430 190" role="img" aria-label="GitHub stats">
-<style>.t{{font-family:{FONT}}}</style>
-<rect x=".5" y=".5" width="429" height="189" rx="6" fill="{c['cardbg']}" stroke="{c['line']}"/>
-<text class="t" x="26" y="36" font-size="16.5" font-weight="700" fill="{c['title']}">Noob-stupid's GitHub Stats</text>
-{body}
-</svg>'''
+    return (f'<rect x=".5" y=".5" width="429" height="189" rx="6" fill="{c["cardbg"]}" stroke="{c["line"]}"/>'
+            f'<text class="t" x="26" y="36" font-size="16.5" font-weight="700" fill="{c["title"]}">Noob-stupid’s GitHub Stats</text>{body}')
 
 def langs_card(theme, langs):
     c = T[theme]
@@ -92,15 +88,11 @@ def langs_card(theme, langs):
         legend += f'<circle cx="{lx}" cy="{ly-4}" r="4.2" fill="{l["color"]}"/>'
         legend += f'<text class="t" x="{lx+10}" y="{ly}" font-size="11.5" fill="{c["fg"]}">{esc(name)}</text>'
         legend += f'<text class="t" x="{lx+180}" y="{ly}" font-size="11.5" fill="{c["sub"]}" text-anchor="end">{l["pct"]}%</text>'
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="430" height="190" viewBox="0 0 430 190" role="img" aria-label="Most used languages">
-<style>.t{{font-family:{FONT}}}</style>
-<rect x=".5" y=".5" width="429" height="189" rx="6" fill="{c['cardbg']}" stroke="{c['line']}"/>
-<text class="t" x="26" y="36" font-size="16.5" font-weight="700" fill="{c['title']}">Most Used Languages</text>
-<rect x="{x}" y="{y}" width="{w}" height="12" rx="6" fill="{c['chip']}"/>
-<clipPath id="lc"><rect x="{x}" y="{y}" width="{w}" height="12" rx="6"/></clipPath>
-<g clip-path="url(#lc)">{bar}</g>
-{legend}
-</svg>'''
+    return (f'<rect x=".5" y=".5" width="429" height="189" rx="6" fill="{c["cardbg"]}" stroke="{c["line"]}"/>'
+            f'<text class="t" x="26" y="36" font-size="16.5" font-weight="700" fill="{c["title"]}">Most Used Languages</text>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="12" rx="6" fill="{c["chip"]}"/>'
+            f'<clipPath id="lc{theme}"><rect x="{x}" y="{y}" width="{w}" height="12" rx="6"/></clipPath>'
+            f'<g clip-path="url(#lc{theme})">{bar}</g>{legend}')
 
 def pin_card(theme, r):
     # 固定白卡：和 github-readme-stats 的 buefy pin 卡一致，深色页面下会"浮"出来
@@ -108,17 +100,14 @@ def pin_card(theme, r):
              title="#2f80ed", icon="#4c71f2", cardbg="#ffffff", chip="#f6f8fa")
     desc = {"dsh-plugin-gating-hub": "框架升级安全 + 插件门控，带多源插件市场",
             "dsh-breadboard": "嵌入式硬件的 3D 沙盒：装配、接线、仿真"}.get(r["name"], "")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="430" height="112" viewBox="0 0 430 112" role="img" aria-label="{esc(r['name'])}">
-<style>.t{{font-family:{FONT}}}</style>
-<rect x=".5" y=".5" width="429" height="111" rx="6" fill="{c['cardbg']}" stroke="{c['line']}"/>
+    return f'''<rect x=".5" y=".5" width="429" height="111" rx="6" fill="{c['cardbg']}" stroke="{c['line']}"/>
 <g transform="translate(26 24) scale(0.9)"><path fill="{c['sub']}" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></g>
 <text class="t" x="46" y="34" font-size="14" font-weight="700" fill="{c['title']}">{esc(r['name'])}</text>
 <text class="t" x="26" y="58" font-size="11.5" fill="{c['sub']}">{esc(desc)}</text>
 <circle cx="30" cy="82" r="4.2" fill="{r['color'] or c['sub']}"/>
 <text class="t" x="40" y="86" font-size="11" fill="{c['sub']}">{esc(r['lang'] or '')}</text>
 <text class="t" x="150" y="86" font-size="11" fill="{c['sub']}">&#9733; {r['stars']}</text>
-<text class="t" x="205" y="86" font-size="11" fill="{c['sub']}">&#8916; {r['forks']}</text>
-</svg>'''
+<text class="t" x="205" y="86" font-size="11" fill="{c['sub']}">&#8916; {r['forks']}</text>'''
 
 def _post(url, payload, token):
     req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"),
@@ -173,6 +162,12 @@ def fetch_all(user="Noob-stupid"):
     print("fetched: %s stars / %s npm / %s commits" % (data["stars_total"], npm, lg["commits"]))
 
 
+def combine(theme, items, w, h, label):
+    body = "".join(f'<g transform="translate({x},0)">{inner}</g>' for x, inner in items)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">'
+            f'<style>.t{{font-family:{FONT}}}</style>{body}</svg>')
+
+
 def main():
     if "--fetch" in sys.argv:
         fetch_all()
@@ -188,10 +183,10 @@ def main():
         open(os.path.join(out, f"badge-github-{th}.svg"), "w", encoding="utf-8").write(badge(th, "GitHub", "#24292f" if th == "light" else "#30363d"))
         open(os.path.join(out, f"badge-email-{th}.svg"), "w", encoding="utf-8").write(badge(th, "Email", "#2f80ed"))
         open(os.path.join(out, f"badge-open-{th}.svg"), "w", encoding="utf-8").write(badge(th, "Open to internship", "#2ea043"))
-        open(os.path.join(out, f"stats-{th}.svg"), "w", encoding="utf-8").write(stats_card(th, d))
-        open(os.path.join(out, f"langs-{th}.svg"), "w", encoding="utf-8").write(langs_card(th, lg["langs"]))
-    for r in pins:
-        open(os.path.join(out, f"pin-{r['name']}.svg"), "w", encoding="utf-8").write(pin_card("light", r))
+        open(os.path.join(out, f"cards-{th}.svg"), "w", encoding="utf-8").write(
+            combine(th, [(0, stats_card(th, d)), (450, langs_card(th, lg["langs"]))], 880, 190, "GitHub stats and languages"))
+    open(os.path.join(out, "pins.svg"), "w", encoding="utf-8").write(
+        combine("light", [(0, pin_card("light", pins[0])), (450, pin_card("light", pins[1]))], 880, 112, "Top repositories"))
     print("files:", len(os.listdir(out)), sorted(os.listdir(out))[:4])
 
 if __name__ == "__main__":
