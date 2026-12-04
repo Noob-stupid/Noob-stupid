@@ -27,7 +27,7 @@ Hey 👋 我是 **Noob-stupid**，一个把 DSH 插件写成了日常的开发�
 **About me**
 
 - 💼 独立开发，维护 4 个 [DeepSeek Harness](https://github.com/deepseek-ai) 开源插件
-- 📈 **158** stars · **20k+** 月下载 · **2,094** commits
+- 📈 **158** stars · **20k+** 月下载 · **2k+** commits
 - 🎯 求职方向：**互联网行业 / AI Agent**，自认是可塑之才 —— 学得快，也肯从零开始学
 - ❤️ 喜欢 Python 和 TypeScript，更喜欢把会崩的东西做稳
 - 📫 邮箱：[1528154168@qq.com](mailto:1528154168@qq.com)
